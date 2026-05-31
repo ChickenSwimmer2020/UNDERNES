@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+    <meta title="UNDERNES" package="com.chickenswimmer2020.undernes" version="1.0.0" company="ChickenSwimmer2020" />
+    <app main="Main" path="Export" file="UNDERNES" />
+
+    <window width="256" height="224" background="#FF00FF" hardware="true"/>
+
+    <source path="src" />
+    <assets path="assets" />
+
+    <haxelib name="openfl" />
+
+    <haxelib name="flixel" />
+    <haxelib name="flixel-ui" />
+    <haxelib name="flixel-addons" />
+</project>
