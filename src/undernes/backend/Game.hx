@@ -62,10 +62,11 @@ class Game {
     public static var paletteEmulatorShader:undernes.graphics.ColorPaletteEmulator;
     public static function init() {
         Input.init();
-        flixel.FlxG.camera.bgColor = 0; //no more camera bg color.
+        FlxG.mouse.cursor.visible=false;// no.
+        FlxG.camera.bgColor = 0; //no more camera bg color.
         paletteEmulatorShader = new undernes.graphics.ColorPaletteEmulator(defaultPalette); //init palette emulation.
-        if(flixel.FlxG.camera.filters == null) flixel.FlxG.camera.filters = []; //prevent null-access
-        flixel.FlxG.camera.filters.push(new openfl.filters.ShaderFilter(paletteEmulatorShader));
+        if(FlxG.camera.filters == null) FlxG.camera.filters = []; //prevent null-access
+        if(((Prefs.prefs['cl']=="true")??true)==true) FlxG.camera.filters.push(new ShaderFilter(paletteEmulatorShader)); //default to true if the value is null.
     }
 
     public static function titleDrop() {

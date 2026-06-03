@@ -16,6 +16,8 @@ class StoryState extends flixel.FlxState {
 
     private var typingText:FlxText;
     private var curIndex:Int = 0;
+
+    private var finishedIntro:Bool=false;
     public function new(){
         super();
         undernes.backend.Game.init();
@@ -73,18 +75,7 @@ class StoryState extends flixel.FlxState {
                                     }
 
                                     new FlxTimer().start((0.11*24), (o)->{
-                                        for(object in this.members) if(Reflect.hasField(object, "visible")) Reflect.setProperty(object, "visible", false);
-                                        //TODO: play sound here
-                                        var logo:FlxSprite = new FlxSprite(0, 0).loadGraphic('assets/img/intro/tile.png');
-                                        var text:FlxText = new FlxText(0, 0, 0, "[Press A or B]", 8, true);
-                                        add(logo);
-                                        add(text);
-                                        logo.screenCenter();
-                                        text.screenCenter(X);
-                                        text.y=(flixel.FlxG.height/2-text.height); 
-                                        while(true) {
-                                            
-                                        }
+                                        introFin();
                                         o.destroy();
                                     });
                                     d.destroy();
@@ -96,6 +87,32 @@ class StoryState extends flixel.FlxState {
                 if(introText[i]!="Many years later...") curIndex++;
                 _.destroy();
             });
+        }
+    }
+
+    private function introFin() {
+        finishedIntro=true;
+
+        for(object in this.members) if(Reflect.hasField(object, "visible")) Reflect.setProperty(object, "visible", false);
+        FlxTimer.globalManager.clear(); //stupid? yes. does it work? probably.
+        //TODO: play sound here
+        var logo:FlxSprite = new FlxSprite(0, 0).loadGraphic('assets/img/intro/title.png');
+        var text:FlxText = new FlxText(0, 0, 0, "[Press A or B]", 8, true);
+        add(logo);
+        add(text);
+        logo.screenCenter(X);
+        logo.y = 50;
+        text.screenCenter(X);
+        text.y=(flixel.FlxG.height/2-text.height); 
+    }
+
+    override public function update(elapsed:Float) {
+        super.update(elapsed);
+        if(undernes.backend.Input.ANY_PRESSED) {
+            if(!finishedIntro) introFin();
+            else {  
+                FlxG.switchState(()->new MenuState());
+            }
         }
     }
 }
